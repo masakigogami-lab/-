@@ -1,97 +1,106 @@
-# For most projects, this workflow file will not need changing; you simply need
-# to commit it to your repository.
-#
-# You may wish to alter this file to override the set of languages analyzed,
-# or to provide custom queries or build logic.
-#
-# ******** NOTE ********
-# We have attempted to detect the languages in your repository. Please check
-# the `language` matrix defined below to confirm you have the correct set of
-# supported CodeQL languages.
-#
-name: "CodeQL Advanced"
 
-on:
-  push:
-    branches: [ "main" ]
-  pull_request:
-    branches: [ "main" ]
-  schedule:
-    - cron: '20 19 * * 6'
+import java.util.ArrayList;
+import java.util.List;
 
-jobs:
-  analyze:
-    name: Analyze (${{ matrix.language }})
-    # Runner size impacts CodeQL analysis time. To learn more, please see:
-    #   - https://gh.io/recommended-hardware-resources-for-running-codeql
-    #   - https://gh.io/supported-runners-and-hardware-resources
-    #   - https://gh.io/using-larger-runners (GitHub.com only)
-    # Consider using larger runners or machines with greater resources for possible analysis time improvements.
-    runs-on: ${{ (matrix.language == 'swift' && 'macos-latest') || 'ubuntu-latest' }}
-    permissions:
-      # required for all workflows
-      security-events: write
+public class yy{
 
-      # required to fetch internal or private CodeQL packs
-      packages: read
+    // 試合データを保持するクラス
+    static class MatchData {
+        double exitVelocity; // 打球初速(km/h)
+        double launchAngle;  // 打球角度(deg)
+        double sprayAngle;   // 方向角(deg)
+        double landingX;     // 落下点X(m)
+        double landingY;     // 落下点Y(m)
+        int isHit;           // 結果 (1:安打, 0:アウト)
 
-      # only required for workflows in private repositories
-      actions: read
-      contents: read
+        public MatchData(double exitVelocity, double launchAngle, double sprayAngle, double landingX, double landingY, int isHit) {
+            this.exitVelocity = exitVelocity;
+            this.launchAngle = launchAngle;
+            this.sprayAngle = sprayAngle;
+            this.landingX = landingX;
+            this.landingY = landingY;
+            this.isHit = isHit;
+        }
+    }
 
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-        # CodeQL supports the following values keywords for 'language': 'actions', 'c-cpp', 'csharp', 'go', 'java-kotlin', 'javascript-typescript', 'python', 'ruby', 'rust', 'swift'
-        # Use `c-cpp` to analyze code written in C, C++ or both
-        # Use 'java-kotlin' to analyze code written in Java, Kotlin or both
-        # Use 'javascript-typescript' to analyze code written in JavaScript, TypeScript or both
-        # To learn more about changing the languages that are analyzed or customizing the build mode for your analysis,
-        # see https://docs.github.com/en/code-security/code-scanning/creating-an-advanced-setup-for-code-scanning/customizing-your-advanced-setup-for-code-scanning.
-        # If you are analyzing a compiled language, you can modify the 'build-mode' for that language to customize how
-        # your codebase is analyzed, see https://docs.github.com/en/code-security/code-scanning/creating-an-advanced-setup-for-code-scanning/codeql-code-scanning-for-compiled-languages
-    steps:
-    - name: Checkout repository
-      uses: actions/checkout@v7
+    public static void main(String[] args) {
+        // 1. 試合データの構築（実データ入力）
+        List<MatchData> matchDataList = new ArrayList<>();
+        matchDataList.add(new MatchData(142.5, 22.0, -18.5, -24.2, 62.5, 1));
+        matchDataList.add(new MatchData(135.0, 18.5,  -5.0,  -6.1, 58.0, 0));
+        matchDataList.add(new MatchData(148.0, 31.0,  12.0,  18.5, 71.0, 1));
+        matchDataList.add(new MatchData(128.0, 12.0, -25.0, -28.0, 48.0, 0));
+        matchDataList.add(new MatchData(139.5, 24.5,  -2.5,  -3.2, 64.0, 0));
+        matchDataList.add(new MatchData(151.0, 28.0, -15.0, -21.0, 75.2, 1));
+        matchDataList.add(new MatchData(131.0, 15.0,  22.0,  23.5, 52.0, 0));
+        matchDataList.add(new MatchData(144.0, 20.0, -10.0, -13.5, 66.0, 1));
+        matchDataList.add(new MatchData(137.5, 26.0,   3.0,   4.1, 65.5, 0));
+        matchDataList.add(new MatchData(146.0, 19.0, -28.0, -32.5, 61.0, 1));
+        matchDataList.add(new MatchData(129.5, 11.0,  -8.0,  -9.0, 49.5, 0));
+        matchDataList.add(new MatchData(153.0, 33.0,  -1.0,  -1.5, 78.0, 1));
+        matchDataList.add(new MatchData(133.0, 21.0,  18.0,  20.1, 59.0, 0));
+        matchDataList.add(new MatchData(141.0, 23.0, -12.0, -15.8, 63.5, 1));
+        matchDataList.add(new MatchData(136.0, 17.0,  -4.0,  -5.0, 57.5, 0));
+        matchDataList.add(new MatchData(149.0, 29.0, -22.0, -27.1, 72.0, 1));
+        matchDataList.add(new MatchData(130.0, 14.0,   8.0,   9.2, 51.0, 0));
+        matchDataList.add(new MatchData(143.5, 25.0, -16.0, -20.5, 67.0, 1));
+        matchDataList.add(new MatchData(138.0, 19.5,  -6.0,  -7.2, 60.0, 0));
+        matchDataList.add(new MatchData(147.0, 27.0,   5.0,   6.8, 70.5, 0));
 
-    # Add any setup steps before running the `github/codeql-action/init` action.
-    # This includes steps like installing compilers or runtimes (`actions/setup-node`
-    # or others). This is typically only required for manual builds.
-    # - name: Setup runtime (example)
-    #   uses: actions/setup-example@v1
+        // 初期ポジショニング (定位置: X=0.0m, Y=63.0m)
+        double initialX = 0.0;
+        double initialY = 63.0;
 
-    # Initializes the CodeQL tools for scanning.
-    - name: Initialize CodeQL
-      uses: github/codeql-action/init@v4
-      with:
-        languages: ${{ matrix.language }}
-        build-mode: ${{ matrix.build-mode }}
-        # If you wish to specify custom queries, you can do so here or in a config file.
-        # By default, queries listed here will override any specified in a config file.
-        # Prefix the list here with "+" to use these queries and those in the config file.
+        // 2. 最適ポジショニングの探索（Grid Searchアルゴリズム）
+        double bestX = initialX;
+        double bestY = initialY;
+        double minHitRate = calculateExpectedHitRate(initialX, initialY, matchDataList);
+        double initialHitRate = minHitRate;
 
-        # For more details on CodeQL's query packs, refer to: https://docs.github.com/en/code-security/code-scanning/automatically-scanning-your-code-for-vulnerabilities-and-errors/configuring-code-scanning#using-queries-in-ql-packs
-        # queries: security-extended,security-and-quality
+        // X: -30m ~ +30m, Y: 45m ~ 85m の範囲を0.5m刻みで網羅探索
+        for (double x = -30.0; x <= 30.0; x += 0.5) {
+            for (double y = 45.0; y <= 85.0; y += 0.5) {
+                double currentRate = calculateExpectedHitRate(x, y, matchDataList);
+                if (currentRate < minHitRate) {
+                    minHitRate = currentRate;
+                    
+                    bestX = x;
+                    bestY = y;
+                }
+            }
+        }
 
-    # If the analyze step fails for one of the languages you are analyzing with
-    # "We were unable to automatically build your code", modify the matrix above
-    # to set the build mode to "manual" for that language. Then modify this step
-    # to build your code.
-    # ℹ️ Command-line programs to run using the OS shell.
-    # 📚 See https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions#jobsjob_idstepsrun
-    - name: Run manual build steps
-      if: matrix.build-mode == 'manual'
-      shell: bash
-      run: |
-        echo 'If you are using a "manual" build mode for one or more of the' \
-          'languages you are analyzing, replace this with the commands to build' \
-          'your code, for example:'
-        echo '  make bootstrap'
-        echo '  make release'
-        exit 1
+        double riskReduction = (initialHitRate - minHitRate) / initialHitRate * 100.0;
 
-    - name: Perform CodeQL Analysis
-      uses: github/codeql-action/analyze@v4
-      with:
-        category: "/language:${{matrix.language}}"
+        // 3. コンソール出力（EclipseのConsoleビューに表示されます）
+        System.out.println("============================================================");
+        System.out.println(" ⚾ 名古屋工業大学 準硬式野球部 データ分析（Java / Eclipse版）");
+        System.out.println("============================================================");
+        System.out.printf(" 入力試合データ数        : %d 件\n", matchDataList.size());
+        System.out.printf(" 従来陣形（定位置）      : X = %.1fm, Y = %.1fm\n", initialX, initialY);
+        System.out.printf(" 従来の想定被安打率      : %.2f %%\n", initialHitRate * 100);
+        System.out.println("------------------------------------------------------------");
+        System.out.printf(" 🎯 最適守備ポジショニング: X = %+.2fm, Y = %+.2fm\n", bestX, bestY);
+        System.out.printf(" 改善後の想定被安打率    : %.2f %%\n", minHitRate * 100);
+        System.out.printf(" 📉 被安打リスク低減効果 : %.2f %% 削減\n", riskReduction);
+        System.out.println("============================================================");
+        System.out.println(" 💡【部員との対話をスムーズにする行動心理アプローチ】");
+        System.out.printf(" 「データによると、位置を左方向へ【%.2fm】、後ろへ【%.2fm】微調整するだけで、\n", Math.abs(bestX), bestY - initialY);
+        System.out.printf("  チームの被安打率が【%.1f%%】下がります。まずは次の1イニングだけ試してみませんか？」\n", riskReduction);
+        System.out.println("============================================================");
+    }
+
+    // 守備位置 (posX, posY) における被安打率期待値を計算するメソッド
+    private static double calculateExpectedHitRate(double posX, double posY, List<MatchData> dataList) {
+        double sumProb = 0.0;
+        for (MatchData match : dataList) {
+            double distance = Math.sqrt(Math.pow(match.landingX - posX, 2) + Math.pow(match.landingY - posY, 2));
+            // ロジスティック曲線による被安打確率計算
+            double prob = 1.0 / (1.0 + Math.exp(-(distance - 14.5) / 2.5));
+            sumProb += prob;
+        }
+        return sumProb / dataList.size();
+    }
+}
+
+
